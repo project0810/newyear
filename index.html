@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You got a letter</title>
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=IM+Fell+English&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fff6ea;--brown:#33100c;--red:#7f0a12}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#1c0d0a;height:100dvh;overflow:hidden;font-family:ABeeZee,sans-serif;color:var(--brown)}
+#app{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(100vw,56.25dvh);height:min(100dvh,177.78vw);overflow:hidden;container-type:size}
+section,.full{position:absolute;inset:0}
+.full{width:100%;height:100%}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.abs{position:absolute}
+/* kotak pos */
+.ranting{pointer-events:none;animation:ayun 4s ease-in-out infinite alternate}
+.atas{transform-origin:0 0}.bawah{transform-origin:100% 100%;animation-duration:3.2s}
+@keyframes ayun{from{rotate:-1.2deg}to{rotate:2deg}}
+#salju{pointer-events:none}
+#slot{left:27%;top:47%;width:44%;height:41.5%;overflow:hidden}
+#kertas{display:block;width:100%;height:100%;translate:0 -101%;transition:translate 2.6s cubic-bezier(.3,.7,.3,1)}
+#kertas.keluar{translate:0 0}
+#kertas img{position:absolute;width:117.65%;left:-8.82%;top:-12.34%}
+/* loker */
+#loker{transition:filter .3s}#loker.blur{filter:blur(7px) brightness(.55)}
+h1{position:absolute;top:4%;width:100%;text-align:center;font:400 12.6cqw/1.2 'IM Fell English',serif;color:#000;text-shadow:.5cqw .6cqw 0 #0003}
+.panah{top:23.7%;width:10.3cqw;height:10.3cqw;border-radius:50%;background:var(--brown);color:var(--cream);font-size:6cqw;box-shadow:0 1cqw 2cqw #0006}
+.panah:disabled{opacity:.35}
+#track{display:flex;width:300%;height:100%;transition:translate .4s}
+.hal{position:relative;width:33.3334%;filter:drop-shadow(0 -1cqw 2cqw #0005)}
+.pintu{position:absolute;width:30.3%;height:20.4%}
+.pintu img{position:absolute;left:29%;top:26.5%;width:58%;box-shadow:0 .6cqw 1cqw #0005}
+/* layar di atas loker */
+.tengah{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqw}
+#kunci .panel{background:var(--cream);width:82%;padding:6cqw;border-radius:6cqw;text-align:center;box-shadow:0 2cqw 6cqw #0008}
+#titik{font-size:9cqw;letter-spacing:3cqw;color:var(--red)}
+#salah{min-height:6cqw;color:var(--red);font-size:4cqw}
+#pad{display:grid;grid-template-columns:repeat(3,18cqw);gap:2.5cqw;justify-content:center;margin-top:2cqw}
+#pad button{height:15cqw;border:.6cqw solid var(--brown);border-radius:3cqw;font-size:6cqw;box-shadow:0 1cqw 0 var(--brown)}
+#pad button:active{translate:0 1cqw;box-shadow:none}
+#pad .kecil{font-size:3.8cqw}
+.putih{color:#fff;font-size:6cqw;text-shadow:0 .5cqw 1cqw #000}
+#amplop{position:relative;width:84%;aspect-ratio:1999/1427;filter:drop-shadow(0 2cqw 3cqw #0009)}
+#amplop img{position:absolute;inset:0;width:100%;transition:translate .9s,rotate .9s,opacity .9s}
+#amplop img:first-child{clip-path:polygon(0 0,52% 0,47% 20%,53% 40%,46% 60%,52% 80%,48% 100%,0 100%)}
+#amplop img:last-child{clip-path:polygon(52% 0,100% 0,100% 100%,48% 100%,52% 80%,46% 60%,53% 40%,47% 20%)}
+#amplop.robek img{opacity:0;translate:-35% 25%;rotate:-18deg}
+#amplop.robek img+img{translate:35% 25%;rotate:18deg}
+.lanjut{color:#fff;font-size:14cqw;line-height:1;padding:0 6cqw}
+#surat{width:90%;box-shadow:0 2cqw 6cqw #000a}
+#buku{position:relative;width:94%;aspect-ratio:4/3;perspective:220cqw;rotate:-2deg;translate:-25% 0;transition:translate 1.2s}
+#buku.buka{translate:0}
+.kanan,#sampul{position:absolute;left:50%;top:0;width:50%;height:100%}
+.kanan{background-size:200% 100%;background-position:100% 0;box-shadow:0 2cqw 5cqw #0008}
+#sampul{transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1.2s}
+#sampul>*{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;object-fit:cover}
+#sampul>div{transform:rotateY(180deg);background-size:200% 100%}
+.buka #sampul{transform:rotateY(-180deg)}
+#zoom{background:#000d;z-index:3}
+#lembar{width:94%;aspect-ratio:2/3;background-size:200% 100%;transition:background-position .4s}
+/* penutup dan kupon */
+.polos{background:#fff;text-align:center;color:var(--red)}
+.polos h2{font:400 8.6cqw/1.5 ABeeZee,sans-serif}
+.polos .lanjut{color:#222}
+#unduh{position:absolute;bottom:8%;color:#000;font-weight:700;font-size:3.7cqw;display:flex;align-items:center;gap:2cqw}
+#unduh b{background:var(--red);color:#fff;width:8cqw;height:8cqw;border-radius:50%;line-height:8cqw;font-size:5cqw}
+#gosok{width:82%;aspect-ratio:4/3;touch-action:none;background-size:100% 100%;box-shadow:0 1cqw 4cqw #0003}
+#gosok canvas{width:100%;height:100%}
+#kembali{position:absolute;top:3%;left:5%;font-size:10cqw}
+</style></head><body>
+<div id="app">
+<section id="pos">
+ <img class="full" src="background-kotak-pos.png" alt="Kotak pos">
+ <button class="abs" id="slot" aria-label="Buka surat"><span id="kertas"><img src="kertas.png" alt="You got a letter from Dalton"></span></button>
+ <img class="full ranting atas" src="ranting-atas.png" alt="">
+ <img class="full ranting bawah" src="ranting-bawah.png" alt="">
+ <canvas class="full" id="salju"></canvas>
+</section>
+<section id="loker" hidden>
+ <img class="full" src="latar-loker.png" alt="">
+ <h1>DID YOU SEE<br>YOUR NAME?</h1>
+ <button class="abs panah" id="mundur" style="left:24.6%" aria-label="Sebelumnya">←</button>
+ <button class="abs panah" id="maju" style="left:58.5%" aria-label="Berikutnya">→</button>
+ <div class="full" style="overflow:hidden;pointer-events:none"><div id="track"></div></div>
+</section>
+<section id="kunci" class="tengah" hidden><div class="panel">
+ <p style="font-size:9cqw">🔒</p><p style="font-size:5cqw">Enter password</p>
+ <p id="titik"></p><p id="salah" role="alert"></p><div id="pad"></div>
+</div></section>
+<section id="s-amplop" class="tengah" hidden>
+ <button id="amplop" aria-label="Robek amplop"><img src="envelope.png" alt=""><img src="envelope.png" alt=""></button>
+ <p class="putih">YOU GOT A LETTER!</p>
+</section>
+<section id="s-surat" class="tengah" hidden><img id="surat" alt="Surat untukmu"><button class="lanjut" data-ke="s-buku">›</button></section>
+<section id="s-buku" class="tengah" hidden>
+ <div id="buku"><div class="kanan"></div><div id="sampul"><img src="cover.png" alt="Stamp Collection"><div></div></div></div>
+ <p class="putih" id="petunjuk">Ketuk sampulnya</p>
+ <button class="lanjut" id="selesai" hidden>›</button>
+</section>
+<section id="zoom" class="tengah" hidden><div id="lembar"></div>
+ <div><button class="lanjut" id="z0">‹</button><button class="putih" id="ztutup">Tutup</button><button class="lanjut" id="z1">›</button></div>
+</section>
+<section id="s-tutup" class="tengah polos" hidden>
+ <h2>Thanks for being<br>part of my 2026.</h2><p style="font-size:4.4cqw">Dalton Morth</p>
+ <button class="lanjut" data-ke="s-kupon">›</button>
+ <button id="unduh"><b>↓</b>Download Letter and Stamp Collection</button>
+</section>
+<section id="s-kupon" class="tengah polos" hidden>
+ <button id="kembali" data-ke="s-tutup" aria-label="Kembali">‹</button>
+ <h2 style="color:#000;font-weight:700">Try your luck!</h2>
+ <div id="gosok"><canvas width="640" height="480"></canvas></div>
+</section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const layar=['pos','loker','kunci','s-amplop','s-surat','s-buku','zoom','s-tutup','s-kupon'];
+function ke(id){
+  const atasLoker=['kunci','s-amplop','s-surat','s-buku'].includes(id);
+  layar.forEach(s=>$(s).hidden=!(s===id||(s==='loker'&&atasLoker)));
+  $('loker').classList.toggle('blur',atasLoker);
+  $('loker').inert=atasLoker;
+}
+document.querySelectorAll('[data-ke]').forEach(b=>b.onclick=()=>ke(b.dataset.ke));
+
+/* salju */
+const c=$('salju'),g=c.getContext('2d');c.width=540;c.height=960;
+const butir=Array.from({length:110},()=>({x:Math.random()*540,y:Math.random()*960,r:1+Math.random()*3.5,f:Math.random()*7}));
+(function turun(t){
+  if(!$('pos').hidden){
+    g.clearRect(0,0,540,960);g.fillStyle='#fffd';
+    for(const b of butir){
+      b.y=(b.y+b.r*.35)%960;b.x=(b.x+Math.sin(t/900+b.f)*.4+540)%540;
+      g.beginPath();g.arc(b.x,b.y,b.r,0,7);g.fill();
+    }
+  }
+  requestAnimationFrame(turun);
+})(0);
+setTimeout(()=>$('kertas').classList.add('keluar'),900);
+$('slot').onclick=()=>ke('loker');
+
+/* loker */
+let hal=0,no=0,pin='',isi=null,sibuk=false;
+for(let p=0;p<3;p++){
+  const h=document.createElement('div');h.className='hal';
+  h.innerHTML='<img class="full" src="loker-transparan.png" alt="">';
+  for(let i=0;i<9;i++){
+    const n=p*9+i+1,b=document.createElement('button');
+    b.className='pintu';b.style.cssText=`left:${[2.5,34.7,66.8][i%3]}%;top:${[35.3,57.3,79.4][i/3|0]}%;pointer-events:auto`;
+    b.innerHTML=`<img src="Label-${n}.png" alt="Loker ${n}">`;
+    b.onclick=()=>{no=n;pin='';$('salah').textContent='';titik();ke('kunci')};
+    h.append(b);
+  }
+  $('track').append(h);
+}
+function geser(d){
+  hal=Math.max(0,Math.min(2,hal+d));
+  $('track').style.translate=`${-hal*33.3334}%`;
+  [...$('track').children].forEach((h,i)=>h.inert=i!==hal);
+  $('mundur').disabled=hal===0;$('maju').disabled=hal===2;
+}
+$('mundur').onclick=()=>geser(-1);$('maju').onclick=()=>geser(1);geser(0);
+
+/* passcode: isi loker dikunci, PIN benar = berhasil dibuka */
+async function buka(n,kode){
+  const r=await fetch(`d${n}.bin`);
+  if(!r.ok)throw new Error('file');
+  const d=new Uint8Array(await r.arrayBuffer());
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(kode),'PBKDF2',false,['deriveKey']);
+  const kunci=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d.slice(0,16),iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
+  const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},kunci,d.slice(28));
+  const v=new DataView(p);let o=12;
+  return [0,4,8].map(i=>{const len=v.getUint32(i),b=new Blob([p.slice(o,o+len)],{type:'image/jpeg'});o+=len;return b});
+}
+function titik(){$('titik').textContent='●'.repeat(pin.length)+'○'.repeat(4-pin.length)}
+async function tekan(t){
+  if(sibuk)return;
+  if(t==='kembali')return ke('loker');
+  if(t==='hapus'){pin=pin.slice(0,-1);return titik()}
+  pin+=t;titik();$('salah').textContent='';
+  if(pin.length<4)return;
+  sibuk=true;$('salah').textContent='Membuka...';
+  try{isi=await buka(no,pin);siapkan();ke('s-amplop')}
+  catch(e){$('salah').textContent=e.name==='OperationError'?'Passcode salah, coba lagi.':'Gagal memuat. Cek koneksi, lalu coba lagi.';pin='';titik()}
+  sibuk=false;
+}
+['1','2','3','4','5','6','7','8','9','hapus','0','kembali'].forEach(t=>{
+  const b=document.createElement('button');b.textContent=t;if(t.length>1)b.className='kecil';
+  b.onclick=()=>tekan(t);$('pad').append(b);
+});
+
+/* amplop, surat, buku */
+let urlStamp;
+function siapkan(){
+  const [surat,stamp,kupon]=isi.map(b=>URL.createObjectURL(b));
+  $('surat').src=surat;urlStamp=stamp;
+  document.querySelectorAll('.kanan,#sampul>div,#lembar').forEach(e=>e.style.backgroundImage=`url(${stamp})`);
+  $('amplop').classList.remove('robek');$('buku').classList.remove('buka');
+  $('selesai').hidden=true;$('petunjuk').textContent='Ketuk sampulnya';
+  pasangKupon(kupon);
+}
+$('amplop').onclick=()=>{$('amplop').classList.add('robek');setTimeout(()=>ke('s-surat'),950)};
+function zoom(s){$('lembar').style.backgroundPosition=s?'100% 0':'0 0';$('z0').style.opacity=s?1:.3;$('z1').style.opacity=s?.3:1}
+$('buku').onclick=e=>{
+  const b=$('buku');
+  if(!b.classList.contains('buka')){b.classList.add('buka');$('petunjuk').textContent='Ketuk halaman untuk memperbesar';$('selesai').hidden=false;return}
+  const r=b.getBoundingClientRect();zoom(e.clientX>r.left+r.width/2);
+  $('zoom').hidden=false;
+};
+$('z0').onclick=()=>zoom(0);$('z1').onclick=()=>zoom(1);
+$('ztutup').onclick=()=>$('zoom').hidden=true;
+$('selesai').onclick=()=>ke('s-tutup');
+
+/* kupon gosok */
+const kc=$('gosok').firstElementChild,x=kc.getContext('2d');
+function pasangKupon(url){
+  x.globalCompositeOperation='source-over';x.fillStyle='#c9d0da';x.fillRect(0,0,640,480);
+  $('gosok').style.backgroundImage=`url(${url})`;
+}
+let lama=null;
+function gores(e){
+  const r=kc.getBoundingClientRect(),p=[(e.clientX-r.left)*640/r.width,(e.clientY-r.top)*480/r.height];
+  x.globalCompositeOperation='destination-out';x.lineWidth=70;x.lineCap='round';
+  x.beginPath();x.moveTo(...(lama||p));x.lineTo(p[0]+.1,p[1]);x.stroke();lama=p;
+}
+kc.onpointerdown=e=>{kc.setPointerCapture(e.pointerId);lama=null;gores(e)};
+kc.onpointermove=e=>{if(e.buttons)gores(e)};
+
+/* unduh 2 PNG */
+$('unduh').onclick=async()=>{
+  const nama=['surat','stamp'];
+  for(let i=0;i<2;i++){
+    const im=await createImageBitmap(isi[i]),k=document.createElement('canvas');
+    k.width=im.width;k.height=im.height;k.getContext('2d').drawImage(im,0,0);
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(await new Promise(r=>k.toBlob(r,'image/png')));
+    a.download=`NYWARP2026withDalton-${nama[i]}.png`;a.click();
+    await new Promise(r=>setTimeout(r,600));
+  }
+};
+</script></body></html>
